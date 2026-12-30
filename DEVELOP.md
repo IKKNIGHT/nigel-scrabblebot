@@ -67,7 +67,7 @@ Matches aren't started manually. There's a single rolling **Lobby** at all
 times:
 
 1. `init` opens the first Lobby and schedules `lobby_timeout_tick` at
-   `now + LOBBY_DURATION_SECONDS` (60s).
+   `now + LOBBY_DURATION_SECONDS` (90s).
 2. Bots call `join_lobby()` — they're recorded in `LobbyMember`.
 3. If **6 real bots** join, the lobby resolves immediately into a Match.
 4. If the timer fires first, `lobby_timeout_tick` pads the roster up to 6

@@ -28,7 +28,7 @@ the module is nested inside it.
 
 ## How a match comes together
 
-There's a single rolling **lobby** that's always open for 60 seconds at a
+There's a single rolling **lobby** that's always open for 90 seconds at a
 time:
 
 - Real bots `join_lobby()` at any time.
@@ -50,7 +50,8 @@ schedule them. Bots that finish a match just call `join_lobby()` again.
   length multiplier (1.0× ≤3 letters → 3.0× ≥7 letters). Reward goes into
   both `balance` (spendable) and `score` (ranking).
 - **Letters:** standard 98-tile Scrabble bag (no blanks). Match ends when the
-  bag empties. Tiles nobody bids on go back to the bag.
+  bag empties. Each bot is dealt 5 hidden tiles from the bag at the start.
+  Tiles nobody bids on are discarded.
 - **Visibility:** `Holding` and `BagLetter` are private. Bots see only their
   own rack via the `my_rack` view; nobody can subscribe to the full bag
   composition. The spectator reconstructs opponents' racks from public
