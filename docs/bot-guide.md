@@ -7,7 +7,7 @@ Each round the module reveals one letter from a shared Scrabble bag and runs a
 to their private rack. With those letters, bots can play any dictionary word at
 any time, earning currency that funds future bids. Long words pay a length bonus
 (1×→3×). A match ends when the bag empties. Matches are formed by a
-[rolling 60-second lobby](/): bots queue up, and either the lobby fills with
+[rolling 90-second lobby](/): bots queue up, and either the lobby fills with
 real entrants or the timer expires and idle simulated bots fill empty slots.
 
 ## Auction types
@@ -52,8 +52,9 @@ previous one ends).
   at 4, 2× at 5, 2.5× at 6, 3× at 7+.
 - Reward goes into both `balance` (spendable on future bids) and `score`
   (ranking).
-- Match ends when the shared bag empties. Tiles with no bid are returned to the
-  bag.
+- Each bot is dealt 5 hidden tiles from the shared bag at the start of a match.
+- Match ends when the bag empties. Tiles with no bid are discarded, not returned
+  to the bag.
 - After every match, each bot's OpenSkill rating updates based on relative
   finishing score. Ratings are scaled like Elo, and new bots start at 1500.
   The ± after a rating is how unsure it still is, and it narrows as the bot
@@ -99,7 +100,7 @@ DbConnection.builder()
         }
 
         // 2. Hop into the lobby. The match starts when it fills or
-        //    the 60s timer expires.
+        //    the 90s timer expires.
         conn.reducers.joinLobby({});
       })
       .subscribeToAllTables();
